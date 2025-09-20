@@ -20,7 +20,13 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    if (pathname !== '/') return;
+    // Scroll-based highlighting only on the homepage
+    if (pathname !== '/') {
+        // Clear active section if not on homepage
+        const path = pathname.split('/')[1];
+        setActiveSection(path || 'home');
+        return;
+    };
 
     const sections = ['events', 'organizations'];
     const observerOptions = {
@@ -58,18 +64,20 @@ export default function Header() {
 
   const navLinkClasses = (section: string) =>
     cn(
-      'text-sm font-medium transition-colors hover:text-foreground',
-      activeSection === section ? 'text-foreground' : 'text-muted-foreground'
+      'text-sm font-medium transition-colors hover:text-foreground px-3 py-1 rounded-md',
+      activeSection === section 
+        ? 'bg-civic-blue/10 text-civic-blue' 
+        : 'text-muted-foreground'
     );
 
   return (
     <header className="bg-card shadow-sm sticky top-0 z-40">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" onClick={() => setActiveSection('home')} className="flex items-center gap-2">
           <Logo className="h-8 w-auto" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-4">
           <Link
             href="/#events"
             className={navLinkClasses('events')}
@@ -84,25 +92,16 @@ export default function Header() {
           >
             Organizations
           </Link>
-          <Link
-            href="#"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+           <Link
+            href="/dashboard"
+            className={navLinkClasses('dashboard')}
+            onClick={() => setActiveSection('dashboard')}
           >
-            About
+            Dashboard
           </Link>
         </nav>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <div className="hidden md:flex items-center gap-2">
-            <Input
-              type="search"
-              placeholder="Search events..."
-              className="h-9 w-48"
-            />
-            <Button variant="ghost" size="icon">
-              <Search className="h-5 w-5" />
-            </Button>
-          </div>
           <div className="hidden sm:flex items-center gap-2">
             <Button variant="outline" asChild>
               <Link href="/events/create">Create Event</Link>
@@ -131,7 +130,7 @@ export default function Header() {
                   <nav className="flex flex-col gap-4">
                     <SheetClose asChild><Link href="/#events" className="text-lg font-medium">Events</Link></SheetClose>
                     <SheetClose asChild><Link href="/#organizations" className="text-lg font-medium">Organizations</Link></SheetClose>
-                    <SheetClose asChild><Link href="#" className="text-lg font-medium">About</Link></SheetClose>
+                    <SheetClose asChild><Link href="/dashboard" className="text-lg font-medium">Dashboard</Link></SheetClose>
                      <SheetClose asChild><Link href="/events/create" className="text-lg font-medium">Create Event</Link></SheetClose>
                   </nav>
                 </div>
