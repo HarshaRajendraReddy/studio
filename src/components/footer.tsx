@@ -14,7 +14,7 @@ export default function Footer() {
   return (
     <footer className="bg-secondary text-secondary-foreground mt-12">
       <div className="container mx-auto px-4 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Logo className="h-8 w-auto" />
@@ -85,6 +85,19 @@ export default function Footer() {
                 <Link href="#" className="text-sm hover:text-civic-blue">
                   Partnerships
                 </Link>
+              </li>
+            </ul>
+          </div>
+           <div>
+            <h3 className="font-semibold mb-4">Creator</h3>
+            <ul className="space-y-2">
+              <li>
+                <span className="text-sm">Harsha M R</span>
+              </li>
+              <li>
+                <a href="mailto:harsharajendrareddi@gfmail.com" className="text-sm hover:text-civic-blue break-all">
+                  harsharajendrareddi@gfmail.com
+                </a>
               </li>
             </ul>
           </div>
