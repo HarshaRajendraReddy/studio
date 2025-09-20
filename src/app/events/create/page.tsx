@@ -24,29 +24,32 @@ import { Sparkles } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const formSchema = z.object({
-  title: z.string().min(3, { message: 'Title must be at least 3 characters long.' }),
+  title: z.string().min(3, { message: 'Event name must be at least 3 characters long.' }),
+  organizationName: z.string().min(2, { message: 'Organization name is required.' }),
   description: z.string().min(20, { message: 'Description must be at least 20 characters long.' }),
-  location: z.string().min(3, { message: 'Location is required.' }),
   date: z.string().min(1, { message: 'Date is required.' }),
   time: z.string().min(1, { message: 'Time is required.' }),
-  category: z.string().min(3, { message: 'Category is required.' }),
 });
+
+// We need a version of the created event to display that includes the org name
+type DisplayEvent = CreateEvent & {
+  organizationName: string;
+};
 
 export default function CreateEventPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [createdEvent, setCreatedEvent] = useState<CreateEvent | null>(null);
+  const [createdEvent, setCreatedEvent] = useState<DisplayEvent | null>(null);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: '',
+      organizationName: '',
       description: '',
-      location: '',
       date: '',
       time: '',
-      category: '',
     },
   });
 
@@ -56,13 +59,13 @@ export default function CreateEventPage() {
     setAiSummary(null);
 
     try {
-      // In a real app, you would get the organizationId from the logged-in user
-      const dummyOrgId = 'org-1';
-      const eventData: CreateEvent = {
+      const eventData: DisplayEvent = {
         ...values,
-        organizationId: dummyOrgId,
+        // These fields are not on the form, but required by CreateEvent type
+        organizationId: 'temp-org-id', // In a real app, this might be looked up or created
         imageUrl: `https://picsum.photos/seed/${Math.random()}/400/250`,
         imageHint: 'new event',
+        category: 'Community', // Default category
       };
 
       const result = await createEvent(eventData);
@@ -99,19 +102,34 @@ export default function CreateEventPage() {
             <CardContent>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                  <FormField
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Event Title</FormLabel>
-                        <FormControl>
-                          <Input placeholder="e.g., Annual Park Cleanup" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    <FormField
+                      control={form.control}
+                      name="title"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Event Title</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., Annual Park Cleanup" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="organizationName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Organization Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="e.g., Green Earth Initiative" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                   <FormField
                     control={form.control}
                     name="description"
@@ -129,34 +147,6 @@ export default function CreateEventPage() {
                       </FormItem>
                     )}
                   />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Location</FormLabel>
-                          <FormControl>
-                            <Input placeholder="e.g., Central Park" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                     <FormField
-                      control={form.control}
-                      name="category"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Category</FormLabel>
-                          <FormControl>
-                            <Input placeholder="e.g., Environment" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     <FormField
                       control={form.control}
@@ -217,6 +207,7 @@ export default function CreateEventPage() {
               {createdEvent && aiSummary && (
                 <>
                     <h3 className="font-bold text-lg mb-2">{createdEvent.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-2">By {createdEvent.organizationName}</p>
                     <p className="italic text-muted-foreground">{aiSummary}</p>
                     <Separator className="my-4" />
                     <p className="text-xs text-muted-foreground">

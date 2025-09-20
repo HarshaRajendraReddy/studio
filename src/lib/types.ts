@@ -13,7 +13,7 @@ export type Event = {
   organization?: Organization; // Optional, can be populated after fetching
 };
 
-export type CreateEvent = Omit<Event, 'id' | 'organization'>;
+export type CreateEvent = Omit<Event, 'id' | 'organization' | 'location'>;
 
 export type Organization = {
   id: string;
