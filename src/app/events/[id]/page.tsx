@@ -8,6 +8,7 @@ import { Calendar, Clock, MapPin, Building, Sparkles, RefreshCw } from 'lucide-r
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import EventRegistrationCard from '@/components/event-registration-card';
 
 type Props = {
   params: { id: string };
@@ -71,15 +72,7 @@ export default async function EventDetailPage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-1 space-y-8">
-            <Card className="overflow-hidden sticky top-24">
-              <CardHeader className="bg-primary text-primary-foreground p-6">
-                <CardTitle>Register Now!</CardTitle>
-              </CardHeader>
-              <CardContent className="p-6">
-                <p className="text-muted-foreground mb-6">Ready to make a difference? Register for this event to get involved.</p>
-                <Button size="lg" className="w-full">Register</Button>
-              </CardContent>
-            </Card>
+            <EventRegistrationCard eventId={event.id} />
 
             {event.summaryAI && (
               <Card>
