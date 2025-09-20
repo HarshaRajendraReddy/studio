@@ -13,6 +13,8 @@ export type Event = {
   organization?: Organization; // Optional, can be populated after fetching
 };
 
+export type CreateEvent = Omit<Event, 'id' | 'organization'>;
+
 export type Organization = {
   id: string;
   name: string;
@@ -30,6 +32,7 @@ export type Volunteer = {
   id: string;
   name: string;
   email: string;
+  password?: string;
   // A volunteer can be associated with an organization
   organizationId?: string; 
 };

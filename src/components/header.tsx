@@ -104,6 +104,9 @@ export default function Header() {
             </Button>
           </div>
           <div className="hidden sm:flex items-center gap-2">
+            <Button variant="outline" asChild>
+              <Link href="/events/create">Create Event</Link>
+            </Button>
             <Button variant="ghost" asChild>
               <Link href="/login">Log In</Link>
             </Button>
@@ -129,6 +132,7 @@ export default function Header() {
                     <SheetClose asChild><Link href="/#events" className="text-lg font-medium">Events</Link></SheetClose>
                     <SheetClose asChild><Link href="/#organizations" className="text-lg font-medium">Organizations</Link></SheetClose>
                     <SheetClose asChild><Link href="#" className="text-lg font-medium">About</Link></SheetClose>
+                     <SheetClose asChild><Link href="/events/create" className="text-lg font-medium">Create Event</Link></SheetClose>
                   </nav>
                 </div>
                 <div className="border-t p-6 mt-auto flex flex-col gap-4">
