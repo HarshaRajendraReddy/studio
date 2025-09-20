@@ -11,6 +11,10 @@ type EventCardProps = {
 };
 
 export default function EventCard({ event }: EventCardProps) {
+    if (!event.organization) {
+        // Handle case where organization is not populated
+        return null; 
+    }
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-xl group">
       <CardHeader className="p-0 relative">

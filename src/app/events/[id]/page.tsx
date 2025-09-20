@@ -1,4 +1,4 @@
-import { events } from '@/lib/data';
+import { getEvent } from '@/lib/services';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -13,10 +13,10 @@ type Props = {
   params: { id: string };
 };
 
-export default function EventDetailPage({ params }: Props) {
-  const event = events.find(e => e.id === params.id);
+export default async function EventDetailPage({ params }: Props) {
+  const event = await getEvent(params.id);
 
-  if (!event) {
+  if (!event || !event.organization) {
     notFound();
   }
 

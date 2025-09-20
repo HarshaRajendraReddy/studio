@@ -1,4 +1,4 @@
-import { organizations, events } from '@/lib/data';
+import { getOrganization, getEvents } from '@/lib/services';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import EventCard from '@/components/event-card';
@@ -11,14 +11,14 @@ type Props = {
   params: { id: string };
 };
 
-export default function OrganizationDetailPage({ params }: Props) {
-  const organization = organizations.find(o => o.id === params.id);
+export default async function OrganizationDetailPage({ params }: Props) {
+  const organization = await getOrganization(params.id);
   
   if (!organization) {
     notFound();
   }
-
-  const organizationEvents = events.filter(e => e.organization.id === organization.id);
+  const allEvents = await getEvents();
+  const organizationEvents = allEvents.filter(e => e.organizationId === organization.id);
 
   return (
     <div className="container mx-auto px-4 py-12">

@@ -9,7 +9,8 @@ export type Event = {
   date: string;
   time: string;
   location: string;
-  organization: Organization;
+  organizationId: string;
+  organization?: Organization; // Optional, can be populated after fetching
 };
 
 export type Organization = {
@@ -23,4 +24,12 @@ export type Organization = {
     email: string;
     phone: string;
   };
+};
+
+export type Volunteer = {
+  id: string;
+  name: string;
+  email: string;
+  // A volunteer can be associated with an organization
+  organizationId?: string; 
 };

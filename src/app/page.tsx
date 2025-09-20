@@ -1,4 +1,4 @@
-import { events, organizations } from '@/lib/data';
+import { getEvents, getOrganizations } from '@/lib/services';
 import EventCard from '@/components/event-card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,7 +14,9 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export default function Home() {
+export default async function Home() {
+  const events = await getEvents();
+  const organizations = await getOrganizations();
   const categories = [...new Set(events.map((e) => e.category))];
 
   return (

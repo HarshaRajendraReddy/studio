@@ -1,5 +1,8 @@
 import type { Event, Organization } from './types';
 
+// This file now contains the seed data that you can use to populate your database.
+// The actual data fetching will be done via the services in /lib/services.
+
 export const organizations: Organization[] = [
   {
     id: 'org-1',
@@ -39,7 +42,7 @@ export const organizations: Organization[] = [
   },
 ];
 
-export const events: Event[] = [
+export const events: Omit<Event, 'organization'>[] = [
   {
     id: 'evt-1',
     title: 'Annual Park Cleanup & Tree Planting',
@@ -51,7 +54,7 @@ export const events: Event[] = [
     date: 'Saturday, Oct 26, 2024',
     time: '9:00 AM - 1:00 PM',
     location: 'Central Park',
-    organization: organizations[0],
+    organizationId: 'org-1',
   },
   {
     id: 'evt-2',
@@ -64,7 +67,7 @@ export const events: Event[] = [
     date: 'Saturday, Nov 2, 2024',
     time: '10:00 AM - 12:00 PM',
     location: 'Community Food Bank Warehouse',
-    organization: organizations[1],
+    organizationId: 'org-2',
   },
   {
     id: 'evt-3',
@@ -77,7 +80,7 @@ export const events: Event[] = [
     date: 'Sunday, Nov 3, 2024',
     time: '8:00 AM - 11:00 AM',
     location: 'City Beach',
-    organization: organizations[0],
+    organizationId: 'org-1',
   },
   {
     id: 'evt-4',
@@ -90,7 +93,7 @@ export const events: Event[] = [
     date: 'Every Thursday',
     time: '4:00 PM - 5:00 PM',
     location: 'City Library, Children\'s Section',
-    organization: organizations[2],
+    organizationId: 'org-2',
   },
   {
     id: 'evt-5',
@@ -103,7 +106,7 @@ export const events: Event[] = [
     date: 'Saturday, Nov 9, 2024',
     time: '8:30 AM - 3:00 PM',
     location: '123 Maple St.',
-    organization: organizations[1],
+    organizationId: 'org-3',
   },
   {
     id: 'evt-6',
@@ -116,6 +119,6 @@ export const events: Event[] = [
     date: 'Every Weekend',
     time: '1:00 PM - 4:00 PM',
     location: 'Paws & Claws Shelter',
-    organization: organizations[3],
+    organizationId: 'org-4',
   },
 ];
