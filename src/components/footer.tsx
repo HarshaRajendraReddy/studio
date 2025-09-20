@@ -2,15 +2,8 @@
 
 import Link from 'next/link';
 import { Logo } from '@/components/icons';
-import { useState, useEffect } from 'react';
 
 export default function Footer() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   return (
     <footer className="bg-secondary text-secondary-foreground mt-12">
       <div className="container mx-auto px-4 py-8">
@@ -90,7 +83,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {isClient ? new Date().getFullYear() : new Date().getFullYear()} VolConn. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} VolConn. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
