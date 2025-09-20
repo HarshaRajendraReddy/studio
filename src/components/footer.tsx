@@ -5,10 +5,10 @@ import { Logo } from '@/components/icons';
 import { useState, useEffect } from 'react';
 
 export default function Footer() {
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
+    setIsClient(true);
   }, []);
 
   return (
@@ -90,7 +90,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {year} VolConn. All Rights Reserved.</p>
+          <p>&copy; {isClient ? new Date().getFullYear() : new Date().getFullYear()} VolConn. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
