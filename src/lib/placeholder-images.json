@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "event1",
+      "description": "Volunteers planting trees in a park.",
+      "imageUrl": "https://picsum.photos/seed/event1/400/250",
+      "imageHint": "volunteers planting"
+    },
+    {
+      "id": "event2",
+      "description": "People sorting donations at a food bank.",
+      "imageUrl": "https://picsum.photos/seed/event2/400/250",
+      "imageHint": "food bank"
+    },
+    {
+      "id": "event3",
+      "description": "Volunteers cleaning up a beach.",
+      "imageUrl": "https://picsum.photos/seed/event3/400/250",
+      "imageHint": "beach cleanup"
+    },
+    {
+      "id": "event4",
+      "description": "A person reading to children in a library.",
+      "imageUrl": "https://picsum.photos/seed/event4/400/250",
+      "imageHint": "reading children"
+    },
+    {
+      "id": "event5",
+      "description": "Volunteers building a house.",
+      "imageUrl": "https://picsum.photos/seed/event5/400/250",
+      "imageHint": "construction volunteer"
+    },
+    {
+      "id": "event6",
+      "description": "Someone walking a dog from an animal shelter.",
+      "imageUrl": "https://picsum.photos/seed/event6/400/250",
+      "imageHint": "animal shelter"
+    },
+    {
+      "id": "org1-logo",
+      "description": "Logo for Green Earth Initiative.",
+      "imageUrl": "https://picsum.photos/seed/org1/96/96",
+      "imageHint": "nature logo"
+    },
+    {
+      "id": "org2-logo",
+      "description": "Logo for Community Food Bank.",
+      "imageUrl": "https://picsum.photos/seed/org2/96/96",
+      "imageHint": "charity logo"
+    },
+    {
+      "id": "org3-logo",
+      "description": "Logo for Readers to Leaders.",
+      "imageUrl": "https://picsum.photos/seed/org3/96/96",
+      "imageHint": "book logo"
+    },
+    {
+      "id": "org4-logo",
+      "description": "Logo for Paws & Claws Shelter.",
+      "imageUrl": "https://picsum.photos/seed/org4/96/96",
+      "imageHint": "animal logo"
+    },
+    {
+      "id": "event-detail-1",
+      "description": "Volunteers planting trees in a park.",
+      "imageUrl": "https://picsum.photos/seed/event1/800/400",
+      "imageHint": "volunteers planting"
+    },
+    {
+      "id": "org-banner-1",
+      "description": "Abstract texture banner.",
+      "imageUrl": "https://picsum.photos/seed/org-banner/1200/200",
+      "imageHint": "abstract texture"
+    }
+  ]
 }
