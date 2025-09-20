@@ -72,7 +72,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">For Organizations</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="text-sm hover:text-civic-blue">
+                <Link href="/events/create" className="text-sm hover:text-civic-blue">
                   Post an Event
                 </Link>
               </li>
@@ -89,7 +89,7 @@ export default function Footer() {
             </ul>
           </div>
            <div>
-            <h3 className="font-semibold mb-4">Creator</h3>
+            <h3 className="font-semibold mb-4">Creator Contact</h3>
             <ul className="space-y-2">
               <li>
                 <span className="text-sm">Harsha M R</span>
