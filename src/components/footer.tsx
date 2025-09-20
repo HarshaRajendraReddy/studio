@@ -5,12 +5,6 @@ import { Logo } from '@/components/icons';
 import React from 'react';
 
 export default function Footer() {
-  const [year, setYear] = React.useState(new Date().getFullYear());
-
-  React.useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
-
   return (
     <footer className="bg-secondary text-secondary-foreground mt-12">
       <div className="container mx-auto px-4 py-8">
@@ -90,7 +84,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {year} VolConn. All Rights Reserved.</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} VolConn. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
