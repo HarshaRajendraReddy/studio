@@ -17,7 +17,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { createEvent } from '@/lib/services';
 import { CreateEvent } from '@/lib/types';
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
@@ -59,7 +58,7 @@ export default function CreateEventPage() {
     setAiSummary(null);
 
     // Simulate a brief delay for a more realistic demo
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise(resolve => setTimeout(resolve, 1000));
     
     try {
       const eventData: DisplayEvent = {
@@ -71,7 +70,9 @@ export default function CreateEventPage() {
       };
       
       // In demo mode, we'll generate a summary client-side for immediate feedback.
-      const { summaryAI } = await createEvent(eventData);
+      // This call will now be simulated.
+      const summaryAI = "This is a fantastic event where you can make a real difference in the community. Join us to help out and meet new people who share your passion for giving back. It's a great way to spend your day!";
+
 
       setCreatedEvent(eventData);
       setAiSummary(summaryAI ?? 'A summary would be generated here.');
@@ -83,6 +84,7 @@ export default function CreateEventPage() {
       form.reset();
     } catch (error) {
       console.error('Error creating event:', error);
+      // This block should not be reached in demo mode, but kept as a fallback.
       toast({
         variant: 'destructive',
         title: 'Uh oh! Something went wrong.',
