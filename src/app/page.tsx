@@ -73,11 +73,10 @@ export default function Home() {
       <section className="bg-card py-20 md:py-32">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-6xl font-bold font-headline text-civic-blue mb-4">
-            Make a Difference Today
+            Volunteer Connect: Give Time, Gain So Much More.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Find and join volunteer opportunities that align with your passions
-            and skills. Your community needs you.
+            Beyond helping others, volunteering enriches your life. Explore diverse roles, meet new people, and grow your skills. Start your journey today.
           </p>
           <div className="flex justify-center">
             <Button size="lg" asChild>
