@@ -5,11 +5,13 @@ import { Logo } from '@/components/icons';
 import { useState, useEffect } from 'react';
 
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setYear(new Date().getFullYear());
+    setIsClient(true);
   }, []);
+
+  const year = new Date().getFullYear();
 
   return (
     <footer className="bg-secondary text-secondary-foreground mt-12">
@@ -90,7 +92,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {year || new Date().getFullYear()} VolConn. All Rights Reserved.</p>
+          <p>&copy; {isClient ? year : year} VolConn. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
