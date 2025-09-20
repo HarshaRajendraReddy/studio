@@ -9,7 +9,12 @@ import { summarizeEvent } from '@/ai/flows/ai-summarize-event';
 export async function getOrganizations(): Promise<Organization[]> {
     try {
         const querySnapshot = await getDocs(collection(db, "organizations"));
-        return querySnapshot.docs.map(doc => doc.data() as Organization);
+        const organizations = querySnapshot.docs.map(doc => doc.data() as Organization);
+        if (organizations.length > 0) {
+            return organizations;
+        }
+        // Fallback to seed data if firestore is empty
+        return seedOrganizations;
     } catch (error) {
         console.error("Error fetching organizations:", error);
         // Fallback to seed data in case of error
@@ -24,12 +29,12 @@ export async function getOrganization(id: string): Promise<Organization | undefi
         if (docSnap.exists()) {
             return docSnap.data() as Organization;
         } else {
-            console.log("No such organization document!");
-            return undefined;
+            // Fallback to seed data if firestore document doesn't exist
+            return seedOrganizations.find(org => org.id === id);
         }
     } catch (error) {
         console.error("Error fetching organization:", error);
-        return undefined;
+        return seedOrganizations.find(org => org.id === id);
     }
 }
 
@@ -39,16 +44,24 @@ export async function getEvents(): Promise<Event[]> {
         const querySnapshot = await getDocs(collection(db, "events"));
         const events = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Event));
         
-        // Populate organization details for each event
-        const eventsWithOrgs = await Promise.all(events.map(async (event) => {
-            const organization = await getOrganization(event.organizationId);
-            return { ...event, organization };
-        }));
+        if (events.length > 0) {
+            // Populate organization details for each event from firestore
+            const eventsWithOrgs = await Promise.all(events.map(async (event) => {
+                const organization = await getOrganization(event.organizationId);
+                return { ...event, organization };
+            }));
+            return eventsWithOrgs;
+        }
 
-        return eventsWithOrgs;
+        // Fallback to seed data if firestore is empty
+        return seedEvents.map(event => {
+            const organization = seedOrganizations.find(org => org.id === event.organizationId);
+            return { ...event, organization: organization! };
+        });
+
     } catch (error) {
         console.error("Error fetching events:", error);
-        // Fallback to seed data in case of error
+        // Fallback to seed data in case of any other error
         return seedEvents.map(event => {
             const organization = seedOrganizations.find(org => org.id === event.organizationId);
             return { ...event, organization: organization! };
@@ -66,11 +79,21 @@ export async function getEvent(id: string): Promise<Event | undefined> {
             const organization = await getOrganization(eventData.organizationId);
             return { ...eventData, id: docSnap.id, organization: organization! };
         } else {
-            console.log("No such event document!");
+             // Fallback to seed data if firestore document doesn't exist
+            const event = seedEvents.find(e => e.id === id);
+            if (event) {
+                const organization = seedOrganizations.find(org => org.id === event.organizationId);
+                return { ...event, id: event.id, organization: organization! };
+            }
             return undefined;
         }
     } catch (error) {
         console.error("Error fetching event:", error);
+        const event = seedEvents.find(e => e.id === id);
+        if (event) {
+            const organization = seedOrganizations.find(org => org.id === event.organizationId);
+            return { ...event, id: event.id, organization: organization! };
+        }
         return undefined;
     }
 }
