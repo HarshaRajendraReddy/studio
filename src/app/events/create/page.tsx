@@ -58,20 +58,23 @@ export default function CreateEventPage() {
     setCreatedEvent(null);
     setAiSummary(null);
 
+    // Simulate a brief delay for a more realistic demo
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
     try {
       const eventData: DisplayEvent = {
         ...values,
-        // These fields are not on the form, but required by CreateEvent type
-        organizationId: 'temp-org-id', // In a real app, this might be looked up or created
+        organizationId: 'temp-org-id',
         imageUrl: `https://picsum.photos/seed/${Math.random()}/400/250`,
         imageHint: 'new event',
-        category: 'Community', // Default category
+        category: 'Community',
       };
-
-      const result = await createEvent(eventData);
+      
+      // In demo mode, we'll generate a summary client-side for immediate feedback.
+      const { summaryAI } = await createEvent(eventData);
 
       setCreatedEvent(eventData);
-      setAiSummary(result.summaryAI ?? null);
+      setAiSummary(summaryAI ?? 'A summary would be generated here.');
 
       toast({
         title: 'Event Created Successfully!',
