@@ -1,4 +1,8 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,8 +13,55 @@ import {
 } from '@/components/ui/sheet';
 import { Menu, Search } from 'lucide-react';
 import { Input } from './ui/input';
+import { cn } from '@/lib/utils';
 
 export default function Header() {
+  const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    if (pathname !== '/') return;
+
+    const sections = ['events', 'organizations'];
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.3,
+    };
+
+    const handleIntersect = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(handleIntersect, observerOptions);
+
+    sections.forEach(id => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      sections.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+          observer.unobserve(element);
+        }
+      });
+    };
+  }, [pathname]);
+
+  const navLinkClasses = (section: string) =>
+    cn(
+      'text-sm font-medium transition-colors hover:text-foreground',
+      activeSection === section ? 'text-foreground' : 'text-muted-foreground'
+    );
+
   return (
     <header className="bg-card shadow-sm sticky top-0 z-40">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
@@ -21,13 +72,15 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-6">
           <Link
             href="/#events"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className={navLinkClasses('events')}
+            onClick={() => setActiveSection('events')}
           >
             Events
           </Link>
           <Link
             href="/#organizations"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className={navLinkClasses('organizations')}
+            onClick={() => setActiveSection('organizations')}
           >
             Organizations
           </Link>
