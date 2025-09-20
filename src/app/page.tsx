@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { getEvents, getOrganizations } from '@/lib/services';
 import EventCard from '@/components/event-card';
 import { Button } from '@/components/ui/button';
@@ -13,11 +16,57 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Event, Organization } from '@/lib/types';
 
-export default async function Home() {
-  const events = await getEvents();
-  const organizations = await getOrganizations();
+export default function Home() {
+  const [events, setEvents] = useState<Event[]>([]);
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);
+  
+  const [keyword, setKeyword] = useState('');
+  const [category, setCategory] = useState('all');
+  const [location, setLocation] = useState('');
+
+  useEffect(() => {
+    async function fetchData() {
+      const fetchedEvents = await getEvents();
+      const fetchedOrganizations = await getOrganizations();
+      setEvents(fetchedEvents);
+      setFilteredEvents(fetchedEvents);
+      setOrganizations(fetchedOrganizations);
+    }
+    fetchData();
+  }, []);
+
   const categories = [...new Set(events.map((e) => e.category))];
+
+  const handleFilter = () => {
+    let tempEvents = events;
+
+    if (keyword) {
+      tempEvents = tempEvents.filter(event => 
+        event.title.toLowerCase().includes(keyword.toLowerCase()) ||
+        event.description.toLowerCase().includes(keyword.toLowerCase())
+      );
+    }
+
+    if (category !== 'all') {
+      tempEvents = tempEvents.filter(event => event.category.toLowerCase() === category.toLowerCase());
+    }
+    
+    if (location) {
+        tempEvents = tempEvents.filter(event => event.location.toLowerCase().includes(location.toLowerCase()));
+    }
+
+    setFilteredEvents(tempEvents);
+  };
+  
+  const handleReset = () => {
+    setKeyword('');
+    setCategory('all');
+    setLocation('');
+    setFilteredEvents(events);
+  };
 
   return (
     <div className="flex flex-col">
@@ -49,34 +98,51 @@ export default async function Home() {
           </p>
 
           <div className="flex flex-col md:flex-row gap-4 mb-8 p-4 bg-card rounded-lg shadow-sm border">
-            <Input placeholder="Search by keyword" className="flex-grow" />
-            <Select>
+            <Input 
+              placeholder="Search by keyword" 
+              className="flex-grow"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+            <Select value={category} onValueChange={setCategory}>
               <SelectTrigger className="w-full md:w-[180px]">
                 <SelectValue placeholder="Category" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Categories</SelectItem>
-                {categories.map((category) => (
-                  <SelectItem key={category} value={category.toLowerCase()}>
-                    {category}
+                {categories.map((cat) => (
+                  <SelectItem key={cat} value={cat.toLowerCase()}>
+                    {cat}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Input type="date" placeholder="Date" className="w-full md:w-auto" />
-            <Input placeholder="Location" className="w-full md:w-auto" />
-            <Button className="w-full md:w-auto">Filter</Button>
+            <Input 
+              placeholder="Location" 
+              className="w-full md:w-auto"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+            />
+            <Button className="w-full md:w-auto" onClick={handleFilter}>Filter</Button>
+            <Button className="w-full md:w-auto" onClick={handleReset} variant="outline">Reset</Button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {events.map((event) => (
+            {filteredEvents.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
           </div>
+          
+          {filteredEvents.length === 0 && events.length > 0 && (
+            <div className="text-center mt-12">
+              <p className="text-muted-foreground">No events found matching your criteria.</p>
+            </div>
+          )}
 
-          <div className="text-center mt-12">
+          {/* This button is for future pagination implementation */}
+          {/* <div className="text-center mt-12">
             <Button variant="outline">Load More Events</Button>
-          </div>
+          </div> */}
         </div>
       </section>
 
